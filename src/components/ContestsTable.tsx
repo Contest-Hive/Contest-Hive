@@ -126,22 +126,6 @@ export default function ContestsTable({
     });
   }, [searchQuery, platform, contestData]);
 
-  // use effect for platform change
-  useEffect(() => {
-    setCurrentPage(0);
-    if (platform === "All") {
-      setFilteredData(contestData);
-    } else {
-      setFilteredData(
-        contestData.filter((contest) => {
-          const isPlatformMatch =
-            platform === "Codeforces GYM" ? "CF GYM" : platform;
-          return contest.platform === isPlatformMatch;
-        }),
-      );
-    }
-  }, [platform, contestData]);
-
   // arrow right and left => next and previous page
   useHotkeys("right", () => {
     setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1));

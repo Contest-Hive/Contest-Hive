@@ -53,7 +53,7 @@ export function secondsToShortReadableTime(s: number, addSecond = false) {
 
   // if (seconds > 0) {
   if (addSecond) {
-    result += `${result ? " " : ""} ${seconds}s`;
+    result += `${result ? " " : ""}${seconds}s`;
   }
 
   return result;

@@ -6,5 +6,5 @@ export async function GET() {
     message: "Endpoint Not Found",
   };
 
-  return await JsonResponse(data);
+  return await JsonResponse(data, 404);
 }

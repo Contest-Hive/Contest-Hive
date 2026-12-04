@@ -40,5 +40,5 @@ export function getPlatformLogoUrl(
     plt = "codeforces";
   }
 
-  return `/assets/svgs/platforms${transparent && "/transparent"}/${plt}.svg`;
+  return `/assets/svgs/platforms${transparent ? "/transparent" : ""}/${plt}.svg`;
 }

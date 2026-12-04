@@ -12,7 +12,7 @@ const SVG = ({ className }: { className?: string }) => (
   <svg
     className={cn("m-0 h-8 w-8 text-primary/80", className)}
     width={1}
-    hanging={1}
+    height={1}
     viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

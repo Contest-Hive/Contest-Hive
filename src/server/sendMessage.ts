@@ -17,6 +17,15 @@ Message:
 ${escapeHTML(message)}
 `.trim();
 
+  if (!API_URL) {
+    return {
+      ok: false,
+      status_code: 500,
+      message: "Something went wrong.",
+      description: "Messaging is not configured. Please try again later!",
+    };
+  }
+
   const url = new URL(API_URL);
 
   try {
