@@ -53,8 +53,9 @@ export async function getResponse(platformName: platformName) {
 
   if (platformName !== "all") {
     for (const contest of allContests) {
-      // Skip if contest has already ended
-      if (getSecondsDifferencesFromCurrentTime(contest.start) < 0) continue;
+      // Skip contests that have already started
+      // Compressed contests are [title, url, startTime, duration]
+      if (getSecondsDifferencesFromCurrentTime(contest[2]) < 0) continue;
       const contestData = getContestData(contest, platformName);
       contests.push({ ...contestData });
     }
@@ -63,7 +64,7 @@ export async function getResponse(platformName: platformName) {
     for (const [key, value] of Object.entries(allContests)) {
       const contests = [];
       for (const contest of value as any[]) {
-        if (getSecondsDifferencesFromCurrentTime(contest.startTime) < 0) {
+        if (getSecondsDifferencesFromCurrentTime(contest[2]) < 0) {
           continue;
         }
         const contestData = getContestData(contest, key);

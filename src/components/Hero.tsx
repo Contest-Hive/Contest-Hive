@@ -23,13 +23,15 @@ const Hero = () => {
   useEffect(() => {
     // Load from localStorage first (if available)
     const cached = localStorage.getItem(STORAGE_KEY);
-    if (cached) setStarCount(Number(cached));
+    const cachedCount = Number(cached);
+    if (cached && Number.isFinite(cachedCount)) setStarCount(cachedCount);
 
     // then fetch fresh value and update both
     fetch("https://api.github.com/repos/Contest-Hive/Contest-Hive")
       .then((res) => res.json())
       .then((data) => {
         const count = data.stargazers_count;
+        if (typeof count !== "number") return;
         setStarCount(count);
         localStorage.setItem(STORAGE_KEY, String(count));
       });
